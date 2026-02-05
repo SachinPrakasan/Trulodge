@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Owner Dashboard | TruLodge</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4fdf6;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:linear-gradient(135deg,#2e7d32,#4caf50);
+}
+.navbar-brand{
+    font-weight:700;
+}
+.navbar .btn{
+    border-radius:20px;
+    font-size:14px;
+}
+
+/* HEADER */
+.owner-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+.owner-header h2{
+    color:#2e7d32;
+    font-weight:700;
+}
+.owner-header p{
+    color:#555;
+}
+
+/* CARDS */
+.hotel-card{
+    border-radius:16px;
+    overflow:hidden;
+    transition:.3s;
+}
+.hotel-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(0,0,0,.15);
+}
+.hotel-card .card-header{
+    background:#2e7d32;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.hotel-card h5{
+    margin:0;
+}
+
+/* BADGE BUTTONS */
+.btn-sm{
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* ROOM TABLE */
+.table-sm th, .table-sm td{
+    padding:6px;
+    font-size:13px;
+}
+
+/* EMPTY STATE */
+.empty-box{
+    background:#ffffff;
+    padding:40px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/owners/home}">
+            🏡 TruLodge Owner
+        </a>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-light btn-sm" th:href="@{/owners/profile}">
+                <i class="bi bi-person"></i> Profile
+            </a>
+            <a class="btn btn-danger btn-sm" th:href="@{/owners/logout}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+
+    <!-- SUCCESS -->
+    <div th:if="${success}" class="alert alert-success text-center" th:text="${success}"></div>
+
+    <!-- OWNER INFO -->
+    <div class="owner-header">
+        <h2>Welcome, <span th:text="${owner.name}"></span> 👋</h2>
+        <p>
+            <i class="bi bi-envelope"></i> <span th:text="${owner.email}"></span>
+            &nbsp; | &nbsp;
+            <i class="bi bi-telephone"></i> <span th:text="${owner.phone}"></span>
+        </p>
+    </div>
+
+    <!-- HOTELS HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-success">Your Hotels</h4>
+        <a class="btn btn-success btn-sm" th:href="@{/owners/hotel-profile/add}">
+            <i class="bi bi-plus-circle"></i> Add Hotel
+        </a>
+    </div>
+
+    <!-- HOTEL CARDS -->
+    <div class="row" th:if="${hotels != null}">
+        <div class="col-lg-6 col-md-12 mb-4" th:each="hotel : ${hotels}">
+            <div class="card hotel-card shadow-sm">
+
+                <div class="card-header">
+                    <h5 th:text="${hotel.name}"></h5>
+
+                    <form th:action="@{'/owners/hotel-profile/delete/' + ${hotel.id}}"
+                          method="post"
+                          onsubmit="return confirm('Delete this hotel?');">
+                        <button class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>📍 Address:</strong> <span th:text="${hotel.address}"></span></p>
+                    <p>
+                        <strong>⏰ Check-In:</strong> <span th:text="${hotel.checkInTime}"></span>
+                        &nbsp; | &nbsp;
+                        <strong>Check-Out:</strong> <span th:text="${hotel.checkOutTime}"></span>
+                    </p>
+                    <p><strong>🛏 Rooms:</strong> <span th:text="${hotel.numberOfRooms}"></span></p>
+
+                    <h6 class="text-success mt-3">Room Types</h6>
+
+                    <div th:if="${hotel.roomCategories == null or hotel.roomCategories.size() == 0}"
+                         class="text-muted small">
+                        No room types added.
+                    </div>
+
+                    <table class="table table-bordered table-sm"
+                           th:if="${hotel.roomCategories != null and hotel.roomCategories.size() > 0}">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Type</th>
+                            <th>Price (₹)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="i : ${#numbers.sequence(0, hotel.roomCategories.size() - 1)}">
+                            <td th:text="${hotel.roomCategories[i]}"></td>
+                            <td th:text="${hotel.roomPrices[i]}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+
+                        <a class="btn btn-success btn-sm"
+                           th:href="@{'/owners/hotel-profile/' + ${hotel.id} + '/rooms'}">
+                            🛏 Rooms
+                        </a>
+
+                        <a class="btn btn-info btn-sm text-white"
+                           th:href="@{'/owners/hotel-profile/details/' + ${hotel.id}}">
+                            <i class="bi bi-images"></i> Details
+                        </a>
+
+                        <a class="btn btn-warning btn-sm"
+                           th:href="@{'/owners/hotel-profile/edit/' + ${hotel.id}}">
+                            ✏ Edit
+                        </a>
+
+                        <a th:href="@{/owners/bookings}"
+                           class="btn btn-outline-success btn-sm position-relative">
+                            📖 Bookings
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                  th:if="${bookingCount > 0}"
+                                  th:text="${bookingCount}">
+                            </span>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMPTY -->
+    <div th:if="${#lists.isEmpty(hotels)}" class="empty-box text-center mt-5">
+        <h5 class="text-success">No hotels added yet</h5>
+        <p class="text-muted">Start by adding your first property</p>
+        <a class="btn btn-success" th:href="@{/owners/hotel-profile/add}">
+            ➕ Add Hotel
+        </a>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

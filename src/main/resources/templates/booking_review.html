@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Booking Review | TruLodge</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ===== CARD ===== */
+.review-card {
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,.12);
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* ===== TABLE ===== */
+.table th {
+    width: 45%;
+    background: #f1f7ff;
+}
+
+/* ===== TOTAL ===== */
+.total-row {
+    background: linear-gradient(135deg, #e7f5ff, #f8fbff);
+    font-size: 1.05rem;
+}
+
+/* ===== PAYMENT BUTTONS ===== */
+.pay-btn {
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+/* ===== TRUST NOTE ===== */
+.trust-note {
+    background: #f8f9fa;
+    border-left: 4px solid #0d6efd;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: .9rem;
+}
+</style>
+</head>
+
+<body class="bg-light">
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card review-card">
+                <div class="card-body p-4">
+
+                    <!-- HEADER -->
+                    <h4 class="text-primary fw-bold mb-1">
+                        Review your booking
+                    </h4>
+                    <p class="text-muted mb-4">
+                        Please verify details before making payment
+                    </p>
+
+                    <!-- ================= DETAILS ================= -->
+                    <div class="mb-4">
+                        <div class="section-title text-muted">
+                            Guest & Stay details
+                        </div>
+
+                        <table class="table table-bordered align-middle">
+                            <tr><th>Hotel</th><td th:text="${hotel.name}"></td></tr>
+                            <tr><th>Room type</th><td th:text="${request.roomType}"></td></tr>
+                            <tr><th>Check-in</th><td th:text="${request.checkIn}"></td></tr>
+                            <tr><th>Check-out</th><td th:text="${request.checkOut}"></td></tr>
+                            <tr><th>Nights</th><td th:text="${nights}"></td></tr>
+                            <tr><th>Rooms</th><td th:text="${request.rooms}"></td></tr>
+                            <tr><th>Guests</th><td th:text="${request.guests}"></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- ================= PRICE ================= -->
+                    <div class="mb-4">
+                        <div class="section-title text-muted">
+                            Price breakdown
+                        </div>
+
+                        <table class="table table-bordered align-middle">
+                            <tr>
+                                <th>Base amount</th>
+                                <td>₹ <span th:text="${baseAmount}"></span></td>
+                            </tr>
+
+                            <tr th:if="${extraGuestCharge > 0}">
+                                <th>Extra guest charges</th>
+                                <td>₹ <span th:text="${extraGuestCharge}"></span></td>
+                            </tr>
+
+                            <tr>
+                                <th>GST (5%)</th>
+                                <td>₹ <span th:text="${gstAmount}"></span></td>
+                            </tr>
+
+                            <tr class="total-row fw-bold">
+                                <th>Total payable</th>
+                                <td>₹ <span th:text="${totalAmount}"></span></td>
+                            </tr>
+                        </table>
+                    </div> 
+
+                    <!-- TRUST NOTE -->
+                    <div class="trust-note mb-4">
+                        🔒 Secure payment • Free cancellation as per policy • Invoice available in bookings
+                    </div>
+
+                    <!-- ================= PAYMENT OPTIONS ================= -->
+                    <div class="d-grid gap-3">
+
+                        <!-- PAY NOW -->
+                        <button type="button"
+                                class="btn btn-primary pay-btn"
+                                onclick="payNow()">
+                            💳 Pay now (Online)
+                        </button>
+
+                        <!-- PAY AT HOTEL -->
+                        <form th:action="@{/users/booking/finalize}" method="post">
+
+                            <input type="hidden" name="hotelId" th:value="${request.hotelId}">
+                            <input type="hidden" name="roomType" th:value="${request.roomType}">
+                            <input type="hidden" name="rooms" th:value="${request.rooms}">
+                            <input type="hidden" name="guests" th:value="${request.guests}">
+                            <input type="hidden" name="checkIn" th:value="${request.checkIn}">
+                            <input type="hidden" name="checkOut" th:value="${request.checkOut}">
+                            <input type="hidden" name="guestName" th:value="${request.guestName}">
+                            <input type="hidden" name="guestEmail" th:value="${request.guestEmail}">
+                            <input type="hidden" name="guestPhone" th:value="${request.guestPhone}">
+                            <input type="hidden" name="paymentMode" value="HOTEL">
+
+                            <button type="submit"
+                                    class="btn btn-outline-secondary pay-btn">
+                                🏨 Pay at hotel
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= RAZORPAY FORM ================= -->
+
+<!--  <form id="razorpayForm"
+      method="post"
+      th:action="@{/users/payment/razorpay/success}">
+    <input type="hidden" name="razorpayPaymentId" id="razorpayPaymentId">
+
+    <input type="hidden" name="hotelId" th:value="${request.hotelId}">
+    <input type="hidden" name="roomType" th:value="${request.roomType}">
+    <input type="hidden" name="rooms" th:value="${request.rooms}">
+    <input type="hidden" name="guests" th:value="${request.guests}">
+    <input type="hidden" name="checkIn" th:value="${request.checkIn}">
+    <input type="hidden" name="checkOut" th:value="${request.checkOut}">
+    <input type="hidden" name="guestName" th:value="${request.guestName}">
+    <input type="hidden" name="guestEmail" th:value="${request.guestEmail}">
+    <input type="hidden" name="guestPhone" th:value="${request.guestPhone}">
+</form>-->
+
+<form id="razorpayForm"
+      method="post"
+      th:action="@{/users/payment/razorpay/success}">
+
+    <input type="hidden" name="razorpayPaymentId" id="razorpayPaymentId">
+
+    <input type="hidden" name="hotelId" th:value="${request.hotelId}">
+    <input type="hidden" name="roomType" th:value="${request.roomType}">
+    <input type="hidden" name="rooms" th:value="${request.rooms}">
+    <input type="hidden" name="guests" th:value="${request.guests}">
+    <input type="hidden" name="checkIn" th:value="${request.checkIn}">
+    <input type="hidden" name="checkOut" th:value="${request.checkOut}">
+    <input type="hidden" name="guestName" th:value="${request.guestName}">
+    <input type="hidden" name="guestEmail" th:value="${request.guestEmail}">
+    <input type="hidden" name="guestPhone" th:value="${request.guestPhone}">
+
+    <!-- 🔥 PRICE SNAPSHOT (CRITICAL) -->
+    <input type="hidden" name="baseAmount" th:value="${baseAmount}">
+    <input type="hidden" name="extraGuestCharge" th:value="${extraGuestCharge}">
+    <input type="hidden" name="gstAmount" th:value="${gstAmount}">
+    <input type="hidden" name="totalAmount" th:value="${totalAmount}">
+</form>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script th:inline="javascript">
+function payNow() {
+
+    var totalAmount = /*[[${totalAmount}]]*/ 0;
+
+    var options = {
+        key: "rzp_test_1DP5mmOlF5G5ag",
+        amount: totalAmount * 100,
+        currency: "INR",
+        name: "TruLodge",
+        description: "Hotel Booking Payment",
+
+        handler: function (response) {
+            document.getElementById("razorpayPaymentId").value =
+                response.razorpay_payment_id;
+
+            document.getElementById("razorpayForm").submit();
+        },
+
+        theme: { color: "#0d6efd" }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+}
+</script>
+
+</body>
+</html>

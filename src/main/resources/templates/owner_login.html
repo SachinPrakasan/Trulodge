@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Owner Login | TruLodge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#2e7d32,#4caf50);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.card{
+    background:#ffffff;
+    width:100%;
+    max-width:420px;
+    padding:40px 32px;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    animation:slideUp .6s ease;
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(30px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:8px;
+    color:#2e7d32;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:14px;
+    color:#666;
+    margin-bottom:26px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+    color:#2e7d32;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#4caf50;
+    box-shadow:0 0 6px rgba(76,175,80,.4);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#2e7d32;
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+.error{
+    background:#fdecea;
+    color:#c62828;
+    padding:10px;
+    border-radius:10px;
+    font-size:14px;
+    text-align:center;
+    margin-bottom:16px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+}
+
+.footer a{
+    color:#2e7d32;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Owner Login</h2>
+    <div class="subtitle">Manage your property on TruLodge</div>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/owners/login}" method="post">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="footer">
+        New owner?
+        <a th:href="@{/owners/register}">Register here</a>
+    </div>
+</div>
+
+</body>
+</html>

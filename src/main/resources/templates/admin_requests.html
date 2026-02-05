@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Owner Requests | Admin</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef5ff;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        .topbar {
+            background: linear-gradient(135deg, #0a74da, #003b8e);
+            padding: 18px 24px;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0,0,0,.15);
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        /* ===== WRAPPER ===== */
+        .wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 14px 30px rgba(0,0,0,.12);
+            padding: 30px;
+            animation: fadeUp .6s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #0a74da;
+            font-size: 26px;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        th {
+            background: #0a74da;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f3f8ff;
+        }
+
+        /* ===== STATUS ===== */
+        .status {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #ff9800;
+            color: #fff;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 8px 18px;
+            background: #0a74da;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #095bb5;
+        }
+
+        .back {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            th, td {
+                font-size: 13px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+    <h1>Owner Registration Requests</h1>
+</div>
+
+<!-- CONTENT -->
+<div class="wrapper">
+
+    <div class="card">
+
+        <h2>Pending Owners</h2>
+
+        <table th:if="${not #lists.isEmpty(pendingOwners)}">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="owner : ${pendingOwners}">
+                <td th:text="${owner.name}"></td>
+                <td th:text="${owner.email}"></td>
+                <td th:text="${owner.phone}"></td>
+                <td>
+                    <span class="status">PENDING</span>
+                </td>
+                <td>
+                    <form th:action="@{'/admin/requests/approve/' + ${owner.id}}"
+                          method="post"
+                          onsubmit="return confirm('Approve this owner?');">
+                        <button class="btn">Approve</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- EMPTY STATE -->
+        <div class="empty" th:if="${#lists.isEmpty(pendingOwners)}">
+            🚫 No pending owner requests at the moment.
+        </div>
+
+    </div>
+
+    <div class="back">
+        <a th:href="@{/admin/home}" class="btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

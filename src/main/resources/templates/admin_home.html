@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard | TruLodge</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef5ff;
+            color: #333;
+        }
+
+        /* ===== TOP NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(135deg, #0a74da, #003b8e);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0,0,0,.15);
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .admin-name {
+            font-weight: 600;
+            opacity: .95;
+        }
+
+        .logout-btn {
+            background: #ff5252;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+        .logout-btn:hover {
+            background: #e53935;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            margin: 0;
+            color: #0a74da;
+            font-size: 28px;
+        }
+
+        .welcome p {
+            margin-top: 6px;
+            color: #555;
+        }
+
+        /* ===== CARD GRID ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 10px 24px rgba(0,0,0,.08);
+            transition: transform .25s, box-shadow .25s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(0,0,0,.15);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(10,116,218,.08), transparent);
+            pointer-events: none;
+        }
+
+        .card-icon {
+            font-size: 34px;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #0a74da;
+        }
+
+        .card p {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .card a {
+            position: absolute;
+            inset: 0;
+            text-indent: -9999px;
+        }
+
+        @media (max-width: 600px) {
+            .welcome h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <h1>TruLodge Admin</h1>
+
+    <div class="nav-right">
+        <span class="admin-name" th:text="${admin.name}">Admin</span>
+
+        <form th:action="@{/admin/logout}" method="get">
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard">
+
+    <div class="welcome">
+        <h2>Welcome back 👋</h2>
+        <p>Manage users, owners, and property requests from one place.</p>
+    </div>
+
+    <div class="card-grid">
+
+        <!-- PROFILE -->
+        <div class="card">
+            <div class="card-icon">👤</div>
+            <h3>My Profile</h3>
+            <p>View and update your admin profile information.</p>
+            <a th:href="@{/admin/profile}">Profile</a>
+        </div>
+
+        <!-- OWNER REQUESTS -->
+        <div class="card">
+            <div class="card-icon">📩</div>
+            <h3>Owner Requests</h3>
+            <p>Approve or reject new property owner requests.</p>
+            <a th:href="@{/admin/requests}">Requests</a>
+        </div>
+
+        <!-- OWNERS -->
+        <div class="card">
+            <div class="card-icon">🏨</div>
+            <h3>Owners</h3>
+            <p>View and manage all registered property owners.</p>
+            <a th:href="@{/admin/owners}">Owners</a>
+        </div>
+
+        <!-- USERS -->
+        <div class="card">
+            <div class="card-icon">🧑‍💼</div>
+            <h3>Users</h3>
+            <p>Browse all users registered on TruLodge.</p>
+            <a th:href="@{/admin/users}">Users</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

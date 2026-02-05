@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit User</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Segoe UI',sans-serif;
+            background:#e6f2ff;
+            color:#333;
+        }
+
+        h2{
+            text-align:center;
+            margin-top:40px;
+            color:#0a74da;
+        }
+
+        .card{
+            max-width:520px;
+            margin:40px auto;
+            background:#fff;
+            padding:32px;
+            border-radius:14px;
+            box-shadow:0 10px 24px rgba(0,0,0,.12);
+            animation:fadeUp .5s ease;
+        }
+
+        @keyframes fadeUp{
+            from{opacity:0; transform:translateY(20px)}
+            to{opacity:1; transform:translateY(0)}
+        }
+
+        label{
+            display:block;
+            font-weight:600;
+            margin-bottom:6px;
+            color:#0a74da;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:18px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:14px;
+        }
+
+        .actions{
+            display:flex;
+            justify-content:space-between;
+            margin-top:20px;
+        }
+
+        button{
+            padding:12px 22px;
+            border:none;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            font-size:15px;
+        }
+
+        .save{
+            background:#0a74da;
+            color:#fff;
+        }
+
+        .save:hover{background:#095bb5}
+
+        .cancel{
+            background:#ddd;
+        }
+
+        .cancel:hover{background:#c6c6c6}
+    </style>
+</head>
+<body>
+
+<h2>Edit User</h2>
+
+<div class="card">
+<form th:action="@{/admin/users/edit}" th:object="${user}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Name</label>
+    <input type="text" th:field="*{name}">
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}">
+
+    <label>Phone</label>
+    <input type="text" th:field="*{phone}">
+
+    <label>Password</label>
+    <input type="password" th:field="*{password}">
+
+    <div class="actions">
+        <button type="submit" class="save">Update User</button>
+        <button type="button"
+                class="cancel"
+                th:onclick="|window.location.href='@{/admin/users}'|">
+            Cancel
+        </button>
+    </div>
+</form>
+</div>
+
+</body>
+</html>

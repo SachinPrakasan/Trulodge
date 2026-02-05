@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Owner Registration | TruLodge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#2e7d32,#4caf50);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.card{
+    background:#ffffff;
+    width:100%;
+    max-width:460px;
+    padding:40px 32px;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    animation:slideUp .6s ease;
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(30px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+h2{
+    text-align:center;
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:14px;
+    color:#666;
+    margin-bottom:26px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+    color:#2e7d32;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#4caf50;
+    box-shadow:0 0 6px rgba(76,175,80,.4);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#2e7d32;
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+.footer{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+}
+
+.footer a{
+    color:#2e7d32;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Register as Owner</h2>
+    <div class="subtitle">List your property on TruLodge</div>
+
+    <form th:action="@{/owners/register}" th:object="${owner}" method="post">
+        <label>Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Phone</label>
+        <input type="text" th:field="*{phone}" required>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="footer">
+        Already registered?
+        <a th:href="@{/owners/login}">Login here</a>
+    </div>
+</div>
+
+</body>
+</html>

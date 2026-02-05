@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Requests</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; text-align: center; }
+        table { margin: 20px auto; border-collapse: collapse; width: 80%; background: white; }
+        th, td { border: 1px solid #ccc; padding: 10px; }
+        th { background: #2c3e50; color: white; }
+        button { padding: 5px 10px; border: none; cursor: pointer; border-radius: 5px; }
+        .approve { background: #27ae60; color: white; }
+        .decline { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Owner Requests</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Owner Name</th><th>Email</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="req : ${requests}">
+                <td th:text="${req.id}"></td>
+                <td th:text="${req.name}"></td>
+                <td th:text="${req.email}"></td>
+                <td>
+                    <form th:action="@{/admin/approve/{id}(id=${req.id})}" method="Get">
+                        <button type="submit" class="approve">Approve</button>
+                    </form>
+                    <form th:action="@{/admin/decline/{id}(id=${req.id})}" method="Get">
+                        <button type="submit" class="decline">Decline</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

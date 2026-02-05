@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User List | Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Segoe UI', sans-serif;
+            background:#eef5ff;
+            color:#333;
+        }
+
+        .topbar{
+            background:linear-gradient(135deg,#0a74da,#003b8e);
+            padding:18px 24px;
+            color:#fff;
+            box-shadow:0 4px 14px rgba(0,0,0,.15);
+        }
+
+        .topbar h1{margin:0;font-size:22px;}
+
+        .wrapper{
+            max-width:1200px;
+            margin:40px auto;
+            padding:0 20px;
+        }
+
+        .card{
+            background:#fff;
+            border-radius:18px;
+            box-shadow:0 14px 30px rgba(0,0,0,.12);
+            padding:30px;
+            animation:fadeUp .6s ease;
+        }
+
+        @keyframes fadeUp{
+            from{transform:translateY(20px);opacity:0}
+            to{transform:translateY(0);opacity:1}
+        }
+
+        h2{
+            color:#0a74da;
+            margin-top:0;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th,td{
+            padding:14px 16px;
+            text-align:center;
+            font-size:15px;
+        }
+
+        th{
+            background:#0a74da;
+            color:#fff;
+        }
+
+        tr{
+            border-bottom:1px solid #e0e0e0;
+        }
+
+        tr:hover{
+            background:#f3f8ff;
+        }
+
+        .btn{
+            padding:6px 14px;
+            border-radius:18px;
+            font-size:13px;
+            font-weight:600;
+            text-decoration:none;
+            margin:0 3px;
+            display:inline-block;
+        }
+
+        .view{background:#2196f3;color:#fff;}
+        .edit{background:#ff9800;color:#fff;}
+        .delete{background:#e53935;color:#fff;}
+
+        .back{
+            margin-top:30px;
+            text-align:center;
+        }
+
+        .back a{
+            background:#0a74da;
+            color:#fff;
+            padding:10px 26px;
+            border-radius:22px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        @media(max-width:768px){
+            th,td{font-size:13px;padding:10px}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h1>User Management</h1>
+</div>
+
+<div class="wrapper">
+    <div class="card">
+
+        <h2>Registered Users</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.name}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.phone}"></td>
+                <td>
+                    <a th:href="@{'/admin/users/view/' + ${user.id}}" class="btn view">View</a>
+                    <a th:href="@{'/admin/users/edit/' + ${user.id}}" class="btn edit">Edit</a>
+                    <a th:href="@{'/admin/users/delete/' + ${user.id}}"
+                       class="btn delete"
+                       onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="back">
+        <a th:href="@{/admin/home}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Success</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #e6f2ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .message-container {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #0a74da;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        a {
+            display: block;
+            margin: 10px auto;
+            padding: 12px 24px;
+            background-color: #0a74da;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            width: fit-content;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #095bb5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="message-container">
+    <h2 th:text="${message}"></h2>
+    <a th:href="@{/owners/register}">Approval Pending</a>
+    <a th:href="@{/owners/login}">Login</a>
+</div>
+
+</body>
+</html>

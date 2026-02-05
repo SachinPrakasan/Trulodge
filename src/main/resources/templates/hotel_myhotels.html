@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Hotels</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #e6f2ff;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0a74da;
+            margin-top: 40px;
+            font-size: 28px;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border: 1px solid #ccc;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #0a74da;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f9ff;
+        }
+
+        tr:hover {
+            background-color: #dbeeff;
+        }
+
+        a {
+            padding: 8px 16px;
+            background-color: #0a74da;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #095bb5;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>My Hotels</h2>
+
+    <table>
+        <tr>
+            <th>Hotel Name</th>
+            <th>Address</th>
+            <th>No. of Rooms</th>
+            <th>Categories</th>
+            <th>Prices</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="hotel : ${hotels}">
+            <td th:text="${hotel.name}"></td>
+            <td th:text="${hotel.address}"></td>
+            <td th:text="${hotel.numberOfRooms}"></td>
+            <td th:text="${hotel.roomCategories}"></td>
+            <td th:text="${hotel.roomPrices}"></td>
+            <td>
+                <a th:href="@{'/owners/hotel-profile/edit/' + ${hotel.id}}">Edit</a>
+            </td>
+        </tr>
+    </table>
+
+
+    <div class="back-link">
+        <a th:href="@{/owners/hotel-profile}">Back</a>
+    </div>
+</body>
+</html>

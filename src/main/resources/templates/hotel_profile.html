@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Hotel Profile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+<div class="container">
+    <div class="col-md-5 mx-auto">
+        <div class="card shadow-sm text-center p-4">
+            <h3 class="text-primary mb-3">Hotel Profile</h3>
+            <a th:href="@{/owners/hotel-profile/add}" class="btn btn-primary w-100 mb-2">➕ Add Hotel</a>
+            <a th:href="@{/owners/hotel-profile/myhotels}" class="btn btn-info w-100 mb-2 text-white">🏨 My Hotels</a>
+            <a th:href="@{/owners/home}" class="btn btn-secondary w-100">⬅ Back</a>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

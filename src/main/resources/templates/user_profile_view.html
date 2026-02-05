@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>My Profile | TruLodge</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#e8f5ff,#f4fbff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile-card{
+    background:#fff;
+    width:420px;
+    border-radius:18px;
+    padding:36px 32px;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+    text-align:center;
+    animation:fadeUp .6s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:none}
+}
+
+.profile-avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#0d6efd;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    font-weight:700;
+    margin:0 auto 16px;
+}
+
+h2{
+    color:#0d6efd;
+    margin-bottom:22px;
+}
+
+.profile-info{
+    text-align:left;
+    font-size:15px;
+}
+
+.profile-info p{
+    margin:12px 0;
+}
+
+.profile-info strong{
+    color:#0d6efd;
+}
+
+.actions{
+    margin-top:28px;
+    display:flex;
+    gap:12px;
+}
+
+.actions a{
+    flex:1;
+    padding:12px 0;
+    border-radius:30px;
+    font-weight:600;
+    text-decoration:none;
+    transition:.3s;
+    text-align:center;
+}
+
+.edit-btn{
+    background:#0d6efd;
+    color:#fff;
+}
+
+.edit-btn:hover{
+    background:#0b5ed7;
+}
+
+.back-btn{
+    border:2px solid #0d6efd;
+    color:#0d6efd;
+}
+
+.back-btn:hover{
+    background:#0d6efd;
+    color:#fff;
+}
+
+@media(max-width:480px){
+    .profile-card{width:90%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-card">
+
+    <div class="profile-avatar">
+        <span th:text="${#strings.substring(user.name,0,1)}">U</span>
+    </div>
+
+    <h2>My Profile</h2>
+
+    <div class="profile-info">
+        <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${user.phone}"></span></p>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/users/profile/edit}" class="edit-btn">Edit Profile</a>
+        <a th:href="@{/users/home}" class="back-btn">Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>
